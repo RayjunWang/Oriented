@@ -1,0 +1,58 @@
+{
+  "borel_lower": {
+    "checked_at": "2026-12-17T05:28:07.142029+00:00",
+    "sha256": "1607c8551c55ed015d88930f894dd5600e898964bc00e9d239a4a327f634c8fa",
+    "submission": "83a6b153-5bbc-4a1f-b139-cfc46383aa7b",
+    "theorem": "2dfbeefd-eb7c-5b53-ba4b-ebaaeb77c129",
+    "verdict": "ACCEPTED"
+  },
+  "borel_number": {
+    "checked_at": "2026-12-17T05:38:45.817589+00:00",
+    "sha256": "0d2dfaefee7bc713a3d129a0331461e0a26c0c220346f954dda84855b2af4963",
+    "submission": "79829eaf-7881-42ca-8a62-cedebf05c195",
+    "theorem": "2b2764ea-8079-5da4-8a52-fac14186b325",
+    "verdict": "ACCEPTED"
+  },
+  "borel_upper": {
+    "checked_at": "2026-12-17T05:28:10.829679+00:00",
+    "sha256": "f465707220c7362be60c5ecde402d7b6a99c278081025adf16cc1c2ceef15b22",
+    "submission": "c08d6931-c6f6-4077-8edb-51c962c19b3a",
+    "theorem": "c522c1e9-da9d-5595-a575-5a87c6ccfc11",
+    "verdict": "ACCEPTED"
+  },
+  "continuous_number": {
+    "checked_at": "2026-12-17T07:54:48.226353+00:00",
+    "sha256": "3b6d7d42f3f9795d8ab9746a4395c664463cb1ad7ae129ce6ef46b4af0858943",
+    "submission": "c6aa7711-3d7b-4e97-b790-b2a3a493001b",
+    "theorem": "216fc86c-846a-51ce-9130-973fd771ac05",
+    "verdict": "ACCEPTED"
+  },
+  "higher_upper": {
+    "checked_at": "2026-12-17T07:51:23.06848+00:00",
+    "sha256": "1bec647303739f4a258b6d422937c0f1ff0a4043373fc3c1f26e3002b53acf4a",
+    "submission": "1878f40f-a2e3-4883-8fd9-a8631a3576be",
+    "theorem": "a69bc6dd-e3d9-5e4c-a6d4-17c0a955c395",
+    "verdict": "ACCEPTED"
+  },
+  "plane_lower": {
+    "checked_at": "2026-12-17T04:39:16.225776+00:00",
+    "sha256": "ae639a0952247e7c75c9f25574f687bf4c16b0a6c78c2650aee159797ee531e0",
+    "submission": "b2d78f77-5aa1-4ba5-b670-33bca51c101f",
+    "theorem": "06a78a29-e379-572b-a400-13e840543ac4",
+    "verdict": "ACCEPTED"
+  },
+  "plane_upper": {
+    "checked_at": "2026-12-17T05:27:38.608504+00:00",
+    "sha256": "754dddb00160a79109dfff09d45411076d335846db4b62f7c10e50c879147b28",
+    "submission": "93995e3a-e29a-410b-8eaf-750176bf8526",
+    "theorem": "d452e679-853e-5938-9b10-74a58ee3ae80",
+    "verdict": "ACCEPTED"
+  },
+  "three_lower": {
+    "checked_at": "2026-12-17T06:46:45.109115+00:00",
+    "sha256": "52dbcb665d64d0bad7005a18a7ebf5fff40115919d12b5bc35378731f35f3e1f",
+    "submission": "c28a87f7-216d-4045-8f30-33c8680c9775",
+    "theorem": "cf5883ec-2bc9-528a-abb8-2bce14bd3339",
+    "verdict": "ACCEPTED"
+  }
+}
