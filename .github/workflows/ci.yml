@@ -1,0 +1,73 @@
+name: Lean proofs
+
+'on': [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Build and audit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      LEAN_NUM_THREADS: '3'
+      MATHLIB_NO_CACHE_ON_UPDATE: '1'
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Reproduce the finite certificates
+        run: |
+          python3 certificates/six.py
+          python3 certificates/seven.py
+          python3 certificates/nine.py
+
+      - name: Set up Lean from lean-toolchain
+        uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
+        with:
+          auto-config: 'false'
+          use-github-cache: 'false'
+          use-mathlib-cache: 'false'
+
+      - name: Fetch the cache for the required Mathlib modules
+        shell: bash
+        run: |
+          mapfile -t modules < <(
+            awk '$1 == "import" && $2 ~ /^Mathlib[.]/ {print $2}' \
+              Definitions/*.lean OrientedShift/*.lean OrientedShift.lean Audit.lean | sort -u
+          )
+          lake exe cache get "${modules[@]}"
+
+      - name: Build the standalone library
+        run: lake build
+
+      - name: Check theorem statements and report axioms
+        shell: bash
+        run: lake env lean -DwarningAsError=true Audit.lean | tee "$RUNNER_TEMP/axioms.log"
+
+      - name: Reject missing reports and unexpected axioms
+        shell: python3 {0}
+        run: |
+          import os
+          import re
+          from pathlib import Path
+
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          source = Path("Audit.lean").read_text(encoding="utf-8")
+          expected = set(re.findall(r"^#print axioms (\S+)", source, re.MULTILINE))
+          log = (Path(os.environ["RUNNER_TEMP"]) / "axioms.log").read_text(encoding="utf-8")
+          reports = dict(re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]", log))
+          if not expected or expected - reports.keys():
+              raise SystemExit(f"Missing axiom reports: {sorted(expected - reports.keys())}")
+          for name, report in reports.items():
+              extra = set(report.split(", ")) - allowed
+              if extra:
+                  raise SystemExit(f"{name} uses unexpected axioms: {sorted(extra)}")
+          print(f"Verified {len(expected)} axiom reports.")
